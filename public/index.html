@@ -82,7 +82,7 @@
       <div class="grid-2">
         <section class="panel">
           <div class="panel-head">
-            <h2>Productos con stock bajo</h2>
+            <h2>Productos con stock bajo (2 o menos)</h2>
             <button class="btn ghost sm" data-go="inventario">Ver inventario</button>
           </div>
           <div class="panel-body flush" id="lowStockList"></div>
@@ -122,7 +122,7 @@
           </select>
           <div class="seg" id="invStockFilter" aria-label="Filtrar por existencia">
             <button class="active" data-filter="todos">Todos</button>
-            <button data-filter="bajo">Stock bajo</button>
+            <button data-filter="bajo">Stock bajo (≤ 2)</button>
             <button data-filter="agotado">Agotados</button>
           </div>
         </div>
@@ -338,10 +338,6 @@
         <div class="field" id="prodStockField">
           <label for="prodStock">Stock inicial</label>
           <input type="number" id="prodStock" step="0.001" value="0">
-        </div>
-        <div class="field">
-          <label for="prodStockMin">Stock mínimo</label>
-          <input type="number" id="prodStockMin" min="0" step="0.001" value="3">
         </div>
         <div class="field">
           <label for="prodMargen">Margen de ganancia (%)</label>

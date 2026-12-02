@@ -142,7 +142,7 @@ def main():
                         q(p["categoria"]),
                         f"{p['costo']:.4f}",
                         f"{p['stock']:.3f}",
-                        "3.000",
+                        "2.000",
                     ]
                 )
                 + ")"

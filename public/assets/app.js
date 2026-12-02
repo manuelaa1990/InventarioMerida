@@ -32,6 +32,9 @@ const longDateFmt = new Intl.DateTimeFormat('es-VE', {
   year: 'numeric',
 });
 
+// Stock mínimo estándar para todos los productos (2 unidades).
+const STOCK_MINIMO = 2;
+
 const state = {
   productos: [],
   config: { tasa_bcv: 1, tasa_compra: 1, iva_pct: 16, margen_pct: 15 },
@@ -259,13 +262,13 @@ function renderPanel() {
         <div class="list-row">
           <div class="grow">
             <strong>${esc(p.nombre)}</strong>
-            <span>${esc(p.codigo)} · mínimo ${number(p.stock_minimo)}</span>
+            <span>${esc(p.codigo)} · mínimo ${STOCK_MINIMO} unidades</span>
           </div>
           <span class="badge ${p.stock <= 0 ? 'out' : 'low'}">${number(p.stock)} disp.</span>
           <button class="icon-btn" data-act="adjust" data-id="${p.id}" title="Ajustar stock">±</button>
         </div>
       `).join('')
-    : `<div class="empty"><strong>Todo en orden</strong>No hay productos por debajo del stock mínimo.</div>`;
+    : `<div class="empty"><strong>Todo en orden</strong>No hay productos con ${STOCK_MINIMO} o menos unidades disponibles.</div>`;
 
   const movs = dash.movimientos || [];
   $('#recentMovs').innerHTML = movs.length
@@ -405,7 +408,7 @@ function exportCsv() {
     return;
   }
 
-  const header = ['Codigo', 'Nombre', 'Marca', 'Categoria', 'Tags', 'Presentacion', 'Stock', 'Stock minimo', 'Costo $ Binance', 'Margen %', 'Precio sin IVA USD', 'Precio $ BCV', 'Precio Bs'];
+  const header = ['Codigo', 'Nombre', 'Marca', 'Categoria', 'Tags', 'Presentacion', 'Stock', 'Costo $ Binance', 'Margen %', 'Precio sin IVA USD', 'Precio $ BCV', 'Precio Bs'];
   const lines = rows.map((p) => [
     p.codigo,
     p.nombre,
@@ -414,7 +417,6 @@ function exportCsv() {
     (p.tags || []).join(', '),
     p.presentacion,
     p.stock,
-    p.stock_minimo,
     p.costo_usd,
     p.margen_aplicado_pct,
     p.precio_sin_iva_usd,
@@ -704,7 +706,6 @@ function openProductDialog(productId = null) {
   $('#prodCategoria').value = 'General';
   $('#prodMarca').value = '';
   $('#prodTags').value = '';
-  $('#prodStockMin').value = '3';
   $('#prodCosto').value = '0';
   $('#prodStock').value = '0';
   $('#prodStockField').classList.remove('hidden');
@@ -726,7 +727,6 @@ function openProductDialog(productId = null) {
     $('#prodMarca').value = product.marca || '';
     $('#prodTags').value = (product.tags || []).join(', ');
     $('#prodCosto').value = product.costo_usd;
-    $('#prodStockMin').value = product.stock_minimo;
     $('#prodMargen').value = product.margen_pct ?? '';
     $('#prodIva').value = product.iva_pct ?? '';
     $('#prodStockField').classList.add('hidden');
@@ -809,7 +809,6 @@ async function saveProduct(event) {
     marca: $('#prodMarca').value.trim(),
     tags: $('#prodTags').value.trim(),
     costo_usd: Number($('#prodCosto').value) || 0,
-    stock_minimo: Number($('#prodStockMin').value) || 0,
     margen_pct: $('#prodMargen').value === '' ? null : Number($('#prodMargen').value),
     iva_pct: $('#prodIva').value === '' ? null : Number($('#prodIva').value),
   };
@@ -1057,7 +1056,7 @@ function updateStockPreview() {
   if (tipo === 'salida') nuevo = actual - cantidad;
   if (tipo === 'ajuste') nuevo = cantidad;
 
-  const color = nuevo < 0 ? 'var(--danger)' : nuevo <= Number(product.stock_minimo) ? '#b45309' : 'var(--brand-dark)';
+  const color = nuevo < 0 ? 'var(--danger)' : nuevo <= STOCK_MINIMO ? '#b45309' : 'var(--brand-dark)';
 
   $('#stockPreview').innerHTML = `
     <div class="item"><span class="k">Stock actual</span><span class="v">${number(actual)}</span></div>

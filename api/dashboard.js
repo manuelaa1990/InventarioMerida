@@ -1,7 +1,7 @@
 import { db } from './_lib/db.js';
 import { requireAuth } from './_lib/auth.js';
 import { send, handleError, methodNotAllowed, toNumber } from './_lib/http.js';
-import { getConfig } from './_lib/calc.js';
+import { getConfig, STOCK_MINIMO_ESTANDAR } from './_lib/calc.js';
 
 export default async function handler(req, res) {
   if (!requireAuth(req, res)) return;
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
             count(*) filter (where p.activo) as productos,
             coalesce(sum(p.stock) filter (where p.activo), 0) as unidades,
             coalesce(sum(p.stock * p.costo_usd) filter (where p.activo), 0) as valor_costo,
-            count(*) filter (where p.activo and p.stock <= p.stock_minimo) as bajos,
+            count(*) filter (where p.activo and p.stock <= ${STOCK_MINIMO_ESTANDAR}) as bajos,
             count(*) filter (where p.activo and p.stock <= 0) as agotados,
             coalesce(sum(
               case when p.activo then
@@ -60,11 +60,10 @@ export default async function handler(req, res) {
           (select row_to_json(hoy) from hoy) as ventas_hoy
       `,
       sql`
-        select id, codigo, nombre, stock, stock_minimo
+        select id, codigo, nombre, stock
           from productos
-         where activo = true and stock <= stock_minimo
+         where activo = true and stock <= ${STOCK_MINIMO_ESTANDAR}
          order by stock asc, nombre
-         limit 10
       `,
       sql`
         select m.id, m.tipo, m.cantidad, m.motivo, m.fecha, p.codigo, p.nombre
@@ -104,7 +103,6 @@ export default async function handler(req, res) {
         codigo: p.codigo,
         nombre: p.nombre,
         stock: toNumber(p.stock),
-        stock_minimo: toNumber(p.stock_minimo),
       })),
       movimientos: movimientos.map((m) => ({
         ...m,

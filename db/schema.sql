@@ -19,7 +19,7 @@ create table if not exists productos (
   tags          text not null default '',
   costo_usd     numeric(12,4) not null default 0 check (costo_usd >= 0),
   stock         numeric(12,3) not null default 0 check (stock >= 0),
-  stock_minimo  numeric(12,3) not null default 3 check (stock_minimo >= 0),
+  stock_minimo  numeric(12,3) not null default 2 check (stock_minimo >= 0),
   -- Si se dejan en NULL se usan los valores globales de configuración.
   margen_pct    numeric(6,2) check (margen_pct >= 0),
   iva_pct       numeric(6,2) check (iva_pct >= 0),
@@ -33,6 +33,10 @@ alter table productos add column if not exists marca text not null default '';
 
 -- Migración para bases creadas antes de los TAGs de búsqueda.
 alter table productos add column if not exists tags text not null default '';
+
+-- El stock mínimo es estándar para todos los productos: 2 unidades.
+alter table productos alter column stock_minimo set default 2;
+update productos set stock_minimo = 2 where stock_minimo <> 2;
 
 create index if not exists productos_codigo_idx on productos (codigo);
 create index if not exists productos_activo_idx on productos (activo);

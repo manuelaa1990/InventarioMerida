@@ -8,6 +8,10 @@ const DEFAULTS = {
   margen_pct: 15,
 };
 
+// El stock mínimo es estándar para todos los productos: 2 unidades.
+// Se considera "bajo" cuando quedan 2 o menos unidades disponibles.
+export const STOCK_MINIMO_ESTANDAR = 2;
+
 // Las tasas se refrescan solas cada 6 horas. Si alguna fuente falla, se
 // reintenta como máximo cada 10 minutos para no golpearla en cada petición.
 const TASA_TTL_MS = 6 * 60 * 60 * 1000;
@@ -156,10 +160,10 @@ export function calcularProducto(producto, cfg) {
   };
 }
 
-export function estadoStock(stock, stockMinimo) {
+export function estadoStock(stock) {
   const s = toNumber(stock);
   if (s <= 0) return 'agotado';
-  if (s <= toNumber(stockMinimo)) return 'bajo';
+  if (s <= STOCK_MINIMO_ESTANDAR) return 'bajo';
   return 'disponible';
 }
 
@@ -202,12 +206,11 @@ export function presentarProducto(row, cfg) {
     tags: listaTags(row.tags),
     costo_usd: round(row.costo_usd, 2),
     stock: toNumber(row.stock),
-    stock_minimo: toNumber(row.stock_minimo),
     // Valor explícito del producto; null = usa el global.
     margen_pct: row.margen_pct === null || row.margen_pct === undefined ? null : round(row.margen_pct, 2),
     iva_pct: row.iva_pct === null || row.iva_pct === undefined ? null : round(row.iva_pct, 2),
     activo: row.activo,
-    estado: estadoStock(row.stock, row.stock_minimo),
+    estado: estadoStock(row.stock),
     imagenes,
     ...calculo,
     updated_at: row.updated_at,

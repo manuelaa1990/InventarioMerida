@@ -74,7 +74,7 @@ try {
     select
       count(*)::int as productos,
       coalesce(sum(stock), 0)::int as unidades,
-      count(*) filter (where stock <= stock_minimo)::int as alertas,
+      count(*) filter (where stock <= 2)::int as alertas,
       count(*) filter (where costo_usd > 0)::int as con_costo
     from productos
     where activo = true

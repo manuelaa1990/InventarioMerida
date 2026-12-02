@@ -1,7 +1,7 @@
 import { db } from './_lib/db.js';
 import { requireAuth } from './_lib/auth.js';
 import { readBody, send, handleError, HttpError, methodNotAllowed, toNumber } from './_lib/http.js';
-import { getConfig, listaTags, presentarProducto } from './_lib/calc.js';
+import { getConfig, listaTags, presentarProducto, STOCK_MINIMO_ESTANDAR } from './_lib/calc.js';
 
 const TEXT_FIELDS = ['codigo', 'nombre', 'descripcion', 'presentacion', 'categoria', 'marca'];
 
@@ -66,11 +66,6 @@ function validar(body, { partial = false, actual = {} } = {}) {
     if (!Number.isFinite(n) || n < 0) throw new HttpError(400, 'El stock debe ser un número mayor o igual a 0');
     datos.stock = n;
   }
-  if (body.stock_minimo !== undefined) {
-    const n = Number(body.stock_minimo);
-    if (!Number.isFinite(n) || n < 0) throw new HttpError(400, 'El stock mínimo debe ser un número mayor o igual a 0');
-    datos.stock_minimo = n;
-  }
   if (body.margen_pct !== undefined) datos.margen_pct = numeroOpcional(body.margen_pct);
   if (body.iva_pct !== undefined) datos.iva_pct = numeroOpcional(body.iva_pct);
 
@@ -82,7 +77,6 @@ function validar(body, { partial = false, actual = {} } = {}) {
     datos.tags ??= '';
     datos.costo_usd ??= 0;
     datos.stock ??= 0;
-    datos.stock_minimo ??= 3;
     datos.margen_pct ??= null;
     datos.iva_pct ??= null;
   }
@@ -120,7 +114,7 @@ export default async function handler(req, res) {
         values
           (${datos.codigo}, ${datos.nombre}, ${datos.descripcion}, ${datos.presentacion},
            ${datos.categoria}, ${datos.marca}, ${datos.tags}, ${datos.costo_usd}, ${datos.stock},
-           ${datos.stock_minimo}, ${datos.margen_pct}, ${datos.iva_pct})
+           ${STOCK_MINIMO_ESTANDAR}, ${datos.margen_pct}, ${datos.iva_pct})
         returning *
       `;
 
@@ -155,7 +149,7 @@ export default async function handler(req, res) {
           marca = ${datos.marca ?? actual.marca},
           tags = ${datos.tags ?? actual.tags},
           costo_usd = ${datos.costo_usd ?? actual.costo_usd},
-          stock_minimo = ${datos.stock_minimo ?? actual.stock_minimo},
+          stock_minimo = ${STOCK_MINIMO_ESTANDAR},
           margen_pct = ${datos.margen_pct === undefined ? actual.margen_pct : datos.margen_pct},
           iva_pct = ${datos.iva_pct === undefined ? actual.iva_pct : datos.iva_pct},
           updated_at = now()
