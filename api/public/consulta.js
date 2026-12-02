@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     const q = String(req.query?.q || '').trim().slice(0, 80);
     const limite = Math.min(Math.max(Number(req.query?.limit) || 40, 1), 100);
 
-    const palabras = q.split(' ').filter(Boolean);
+    const palabras = q.split(/\s+/).filter(Boolean);
     const condiciones = palabras.map((_, index) => {
       const parametro = `$${index + 1}`;
       return `(codigo ilike ${parametro} or nombre ilike ${parametro}

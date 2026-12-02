@@ -36,6 +36,17 @@ function norm(value) {
     .trim();
 }
 
+/**
+ * Cada término de la consulta debe aparecer en algún campo del producto,
+ * aunque las palabras no estén juntas en el texto.
+ */
+function coincideBusqueda(values, query) {
+  const terminos = norm(query).split(/\s+/).filter(Boolean);
+  if (!terminos.length) return true;
+  const texto = values.map((value) => norm(value)).join(' ');
+  return terminos.every((termino) => texto.includes(termino));
+}
+
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => {
     const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -64,8 +75,10 @@ function renderResults() {
 
   const matches = state.productos
     .filter((product) => product.stock > 0)
-    .filter((product) => [product.codigo, product.nombre, product.marca, product.categoria, product.descripcion, ...(product.tags || [])]
-      .some((value) => norm(value).includes(query)))
+    .filter((product) => coincideBusqueda(
+      [product.codigo, product.nombre, product.marca, product.categoria, product.descripcion, ...(product.tags || [])],
+      query
+    ))
     .slice(0, 10);
 
   if (!matches.length) {

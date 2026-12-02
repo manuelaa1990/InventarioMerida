@@ -74,6 +74,18 @@ function norm(value) {
     .trim();
 }
 
+/**
+ * Busca por coincidencia de palabras: cada término de la consulta debe
+ * aparecer en alguno de los valores del producto, aunque no estén juntos.
+ * Ej.: "aceite ne" encuentra "ACEITE PARA COMPRESORES NEVERA".
+ */
+function coincideBusqueda(values, query) {
+  const terminos = norm(query).split(/\s+/).filter(Boolean);
+  if (!terminos.length) return true;
+  const texto = values.map((value) => norm(value)).join(' ');
+  return terminos.every((termino) => texto.includes(termino));
+}
+
 const moneyUsd = (value) => usdFmt.format(Number(value) || 0);
 const moneyBs = (value) => `Bs ${bsFmt.format(Number(value) || 0)}`;
 const number = (value) => numFmt.format(Number(value) || 0);
@@ -305,14 +317,14 @@ function movementMeta(tipo) {
 /* ---------------- Inventario ---------------- */
 
 function filteredProducts() {
-  const q = norm(state.invFilter.q);
   return state.productos.filter((p) => {
     if (state.invFilter.categoria && p.categoria !== state.invFilter.categoria) return false;
     if (state.invFilter.estado === 'bajo' && p.estado !== 'bajo') return false;
     if (state.invFilter.estado === 'agotado' && p.estado !== 'agotado') return false;
-    if (!q) return true;
-    return [p.codigo, p.nombre, p.marca, p.descripcion, p.categoria, p.presentacion, ...(p.tags || [])]
-      .some((value) => norm(value).includes(q));
+    return coincideBusqueda(
+      [p.codigo, p.nombre, p.marca, p.descripcion, p.categoria, p.presentacion, ...(p.tags || [])],
+      state.invFilter.q
+    );
   });
 }
 
@@ -455,9 +467,11 @@ function renderSaleResults() {
     return;
   }
 
-  const q = norm(query);
   const matches = state.productos
-    .filter((p) => p.stock > 0 && [p.codigo, p.nombre, p.marca, p.descripcion, p.categoria, ...(p.tags || [])].some((v) => norm(v).includes(q)))
+    .filter((p) => p.stock > 0 && coincideBusqueda(
+      [p.codigo, p.nombre, p.marca, p.descripcion, p.categoria, ...(p.tags || [])],
+      query
+    ))
     .slice(0, 8);
 
   if (!matches.length) {
@@ -652,14 +666,14 @@ function renderSaleHistory() {
 /* ---------------- Movimientos ---------------- */
 
 function renderMovements() {
-  const q = norm(state.movFilter.q);
   const tipo = state.movFilter.tipo;
 
   const rows = state.movimientos.filter((m) => {
     if (tipo && m.tipo !== tipo) return false;
-    if (!q) return true;
-    return [m.codigo, m.nombre, m.motivo, m.referencia, m.tipo]
-      .some((value) => norm(value).includes(q));
+    return coincideBusqueda(
+      [m.codigo, m.nombre, m.motivo, m.referencia, m.tipo],
+      state.movFilter.q
+    );
   });
 
   $('#movBody').innerHTML = rows.map((m) => {
