@@ -675,14 +675,14 @@ dialog.wide { width: min(860px, calc(100% - 28px)); }
 .public-body { background: #f6f9f9; }
 .public-hero {
   background:
-    radial-gradient(800px 400px at 10% -20%, rgba(45, 212, 191, 0.35), transparent 60%),
-    linear-gradient(120deg, #0f766e, #0e7490);
+    radial-gradient(800px 400px at 10% -20%, rgba(56, 189, 248, 0.28), transparent 60%),
+    linear-gradient(120deg, #123B6D, #0B2A52);
   color: #fff;
   padding: 30px 0 64px;
 }
 .public-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 38px; }
 .public-brand { display: flex; align-items: center; gap: 11px; }
-.public-brand img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.public-brand img { width: 40px; height: 40px; object-fit: contain; flex: none; border-radius: 11px; }
 .public-brand strong { display: block; font-size: 1rem; }
 .public-brand small { display: block; opacity: 0.75; font-size: 0.74rem; }
 .public-login { width: 34px; height: 34px; display: grid; place-items: center; flex: none; border-radius: 9px; color: rgba(255, 255, 255, 0.72); transition: color 0.15s, background 0.15s; }
@@ -690,6 +690,10 @@ dialog.wide { width: min(860px, calc(100% - 28px)); }
 .public-login:hover, .public-login:focus-visible { color: #fff; background: rgba(255, 255, 255, 0.12); }
 .public-login:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: 2px; }
 .public-hero h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); max-width: 760px; line-height: 1.1; letter-spacing: -0.035em; }
+.public-hero .public-lead { margin-top: 10px; max-width: 640px; color: #dbeafe; font-size: clamp(0.92rem, 2vw, 1.02rem); }
+.public-hero .public-help { margin-top: 12px; color: rgba(255, 255, 255, 0.82); font-size: 0.8rem; }
+.public-hero .public-help a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.public-hero .public-help a:hover { color: #bae6fd; }
 .public-search {
   margin-top: 26px;
   background: #fff;
@@ -708,7 +712,7 @@ dialog.wide { width: min(860px, calc(100% - 28px)); }
   background: transparent;
 }
 .public-search input:focus { box-shadow: none; }
-.public-main { padding-bottom: 60px; }
+.public-main { padding-bottom: 96px; }
 
 .public-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 12px; color: var(--muted); font-size: 0.8rem; }
 .public-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 13px; }
@@ -764,9 +768,56 @@ dialog.wide { width: min(860px, calc(100% - 28px)); }
 .product-card .prices .usd { color: var(--muted); font-size: 0.78rem; font-weight: 600; text-align: right; }
 .product-card .prices .price-reference { text-align: right; }
 .product-card .cat { font-size: 0.7rem; color: var(--muted); }
+.product-card .product-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 9px 12px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.product-card .product-wa svg { width: 18px; height: 18px; flex: none; }
+.product-card .product-wa:hover { background: #dcfce7; border-color: #86efac; color: #166534; }
+.product-card .product-wa:focus-visible { outline: 3px solid #bbf7d0; outline-offset: 2px; }
+
+.empty-wa { margin-top: 12px; }
+.empty-wa svg { width: 16px; height: 16px; flex: none; }
 
 .public-note { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; color: var(--muted); font-size: 0.78rem; margin-top: 18px; }
 .public-footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 0.78rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.wa-fab {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 16px 32px -12px rgba(18, 140, 71, 0.65);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  animation: wa-in 0.25s ease-out;
+}
+.wa-fab:hover { background: #1ebe5a; color: #fff; transform: translateY(-2px); box-shadow: 0 20px 38px -12px rgba(18, 140, 71, 0.7); }
+.wa-fab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(37, 211, 102, 0.35); }
+.wa-fab svg { width: 24px; height: 24px; flex: none; display: block; }
+@keyframes wa-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 /* ---------- Punto de venta ---------- */
 .pos-page { background: var(--bg); }
@@ -834,6 +885,9 @@ dialog.wide { width: min(860px, calc(100% - 28px)); }
   .public-header { margin-bottom: 26px; }
   .public-search { flex-wrap: wrap; }
   .public-search .btn { width: 100%; }
+  .wa-fab { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 56px; height: 56px; padding: 0; justify-content: center; }
+  .wa-fab span { display: none; }
+  .wa-fab svg { width: 28px; height: 28px; }
   .pos-hero { padding-top: 16px; }
   .pos-layout { grid-template-columns: 1fr; }
   .pos-summary { position: static; }

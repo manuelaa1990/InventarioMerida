@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Tienda Mérida">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B4F8A"/>
+      <stop offset="1" stop-color="#0A2547"/>
+    </linearGradient>
+    <linearGradient id="gear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F7FD"/>
+      <stop offset="1" stop-color="#C7D9EA"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#03152B" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="170" cy="120" r="190" fill="#38BDF8" opacity="0.10"/>
+  <circle cx="430" cy="440" r="150" fill="#22D3EE" opacity="0.08"/>
+
+  <g filter="url(#shadow)">
+    <g fill="url(#gear)">
+      <rect x="214" y="56" width="36" height="70" rx="10"/>
+      <rect x="214" y="56" width="36" height="70" rx="10" transform="rotate(45 232 226)"/>
+      <rect x="214" y="56" width="36" height="70" rx="10" transform="rotate(90 232 226)"/>
+      <rect x="214" y="56" width="36" height="70" rx="10" transform="rotate(135 232 226)"/>
+      <rect x="214" y="56" width="36" height="70" rx="10" transform="rotate(180 232 226)"/>
+      <rect x="214" y="56" width="36" height="70" rx="10" transform="rotate(225 232 226)"/>
+      <rect x="214" y="56" width="36" height="70" rx="10" transform="rotate(270 232 226)"/>
+      <rect x="214" y="56" width="36" height="70" rx="10" transform="rotate(315 232 226)"/>
+    </g>
+    <circle cx="232" cy="226" r="132" fill="url(#gear)"/>
+    <circle cx="232" cy="226" r="98" fill="#123B6D"/>
+  </g>
+
+  <g stroke="#7DD3FC" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g id="arm">
+      <path d="M232 226V146"/>
+      <path d="M232 166l-18-18M232 166l18-18"/>
+      <path d="M232 192l-12-12M232 192l12-12"/>
+    </g>
+    <use href="#arm"/>
+    <use href="#arm" transform="rotate(60 232 226)"/>
+    <use href="#arm" transform="rotate(120 232 226)"/>
+    <use href="#arm" transform="rotate(180 232 226)"/>
+    <use href="#arm" transform="rotate(240 232 226)"/>
+    <use href="#arm" transform="rotate(300 232 226)"/>
+    <circle cx="232" cy="226" r="13" fill="#7DD3FC" stroke="none"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="316" y="300" width="150" height="112" rx="38" fill="#FFFFFF"/>
+    <path d="M348 404l-6 42 44-34z" fill="#FFFFFF"/>
+    <circle cx="352" cy="356" r="8" fill="#0F766E"/>
+    <circle cx="391" cy="356" r="8" fill="#0F766E"/>
+    <circle cx="430" cy="356" r="8" fill="#0F766E"/>
+  </g>
+</svg>
